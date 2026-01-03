@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Amartanshu 🎉</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    background:linear-gradient(120deg,#00f2fe,#4facfe,#a18cd1);
+    overflow:hidden;
+    color:white;
+}
+
+/* COMMON */
+.page{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    animation:fade 1s ease;
+}
+.active{display:flex}
+
+/* GLASS CARD */
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px 35px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    animation:float 3s infinite ease-in-out;
+}
+
+h1{margin:0;font-size:42px}
+p{opacity:.9}
+
+/* BUTTON */
+.btn{
+    margin-top:25px;
+    padding:14px 40px;
+    border:none;
+    border-radius:40px;
+    font-size:16px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(90deg,#ff758c,#ff7eb3);
+    box-shadow:0 10px 25px rgba(255,120,170,.5);
+    transition:.3s;
+}
+.btn:hover{transform:scale(1.08)}
+
+/* LOGIN STYLE */
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    margin-top:15px;
+    text-align:center;
+    outline:none;
+}
+
+/* IMAGE */
+img{
+    width:260px;
+    border-radius:20px;
+    margin:20px 0;
+    box-shadow:0 0 40px rgba(255,255,255,.4);
+}
+
+/* FIREWORK */
+.firework{
+    position:absolute;
+    width:6px;height:6px;
+    animation:explode 1.4s infinite;
+}
+@keyframes explode{
+    to{
+        box-shadow:
+        0 -80px #ff4b5c,
+        80px 0 #ffd166,
+        -80px 0 #8ecae6,
+        0 80px #cdb4db;
+    }
+}
+
+/* ANIMATIONS */
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes float{50%{transform:translateY(-12px)}}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC (hidden) -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="firework" style="top:30%;left:25%"></div>
+<div class="firework" style="top:60%;left:70%"></div>
+
+<!-- PAGE 1 : GREETING -->
+<div class="page active" id="p1">
+    <div class="card">
+        <h1>🎉 Happy Birthday, Amartanshu 🎉</h1>
+        <p>Some friendships don’t need daily meetings to stay strong—and ours is proof of that.<br>
+          Grateful for you, always. Happy Birthday, my long-distance constant 💖✨🥰 </p>
+        <button class="btn" onclick="playMusic(); nextPage(2)">🚀 Click for Surprise</button>
+    </div>
+</div>
+
+<!-- PAGE 2 : SWEET LOGIN -->
+<div class="page" id="p2">
+    <div class="card">
+        <h1>🍰 Sweet Login</h1>
+        <input type="text" value="Amartanshu" readonly>
+        <button class="btn" onclick="nextPage(3)">Click here ❤️</button>
+    </div>
+</div>
+
+<!-- PAGE 3 : here you go -->
+<div class="page" id="p3">
+    <div class="card">
+        <h1>🔥 Happy Birthday kutte 🔥</h1>
+        <img src="image.jpg">
+        <p>
+            Another year older, still far away,<br>
+        still the same idiot 😄 Don’t worry, that’s why you’re special. <br>
+        Happy Birthday bro 🎂🔥
+        </p>
+        <button class="btn" onclick="nextPage(4)">Final ➡</button>
+    </div>
+</div>
+
+<!-- PAGE 4 : last message -->
+<div class="page" id="p4">
+    <div class="card">
+        <h1>💬 Final Message</h1>
+        <img src= "image1.jpg">
+        <p>
+            Okay first—sorry for not remembering your birthday😌❤️<br>
+       Our friendship is basically built on roasting each other like it’s a daily routine.<br>
+       We insult, we laugh, we pretend to be offended, and then continue like nothing happened. <br>
+      Somehow, through all the jokes, savage comments, and unnecessary arguments.<br>
+      Distance didn’t change that—if anything, it just made the roasting more creative.<br>
+       Annoying? Yes.<br>
+       Replaceable? Never.<br>
+      That’s our kind of friendship.Hope this birthday hits different and the year ahead treats you right.<br> 
+        Stay real, stay savage.  
+        — Happy birthday✨🥰 
+        </p>
+    </div>
+</div>
+
+<script>
+function nextPage(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('p'+n).classList.add('active');
+}
+function playMusic(){
+    document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
